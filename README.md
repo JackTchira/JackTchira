@@ -4,7 +4,7 @@ A standalone, static portfolio website. There is no backend, package installatio
 
 ## Preview locally
 
-Unzip the archive. Double-click `index.html` to open Home in a browser. Projects, the precomputed optimization dashboard, and the local résumé/report PDFs use relative links and work directly from the folder. The published research paper and LinkedIn require internet access.
+Unzip the archive. Double-click `index.html` to open Home in a browser. Projects, the precomputed optimization dashboard, and the local resume/report PDFs use relative links and work directly from the folder. The published research paper and LinkedIn require internet access.
 
 ## Publish free with GitHub Pages
 
@@ -21,6 +21,6 @@ Official guide: https://docs.github.com/en/pages/getting-started-with-github-pag
 - `index.html`: homepage
 - `projects.html`: project gallery, papers and project details
 - `style.css`: typography, colors and layout
-- `assets/`: pictures, figures, résumé and research report
+- `assets/`: pictures, figures, resume and research report
 
-The résumé is the public-safe version with personal email and phone removed; the LinkedIn URL remains. JPT Productions is represented by its supplied company logo and a short description. The solar research links directly to the journal-hosted PDF. The optimization dashboard displays 210 precomputed offline scenarios; it is not a live Python solver. The two university reports retain their original university contact information.
+The resume is the final PDF supplied by Jack, including the original contact information. JPT Productions is represented by its supplied company logo and a short description. The solar research links to the full-text article on ResearchGate. The optimization dashboard displays 210 precomputed offline scenarios; it is not a live Python solver. The two university reports retain their original university contact information.

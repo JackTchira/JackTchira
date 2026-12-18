@@ -11,3 +11,6 @@
 
 /* Transparent portrait against the site palette */
 .portrait{background:#e5edf8}.portrait img{object-position:50% 45%}@media(max-width:580px){.portrait img{object-position:50% 30%}}
+
+/* Circular profile portrait */
+.portrait{width:100%;max-width:430px;aspect-ratio:1/1;border-radius:50%;justify-self:end;align-self:center}.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}@media(max-width:580px){.portrait{max-width:400px;justify-self:center}.portrait img{object-position:50% 24%}}
