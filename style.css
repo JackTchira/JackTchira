@@ -96,3 +96,23 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.jpt-carousel:focus-v
 @media(max-width:800px){.home{padding-block:52px}.projects-page{padding-top:45px}.project-grid{gap:17px}.portrait{max-width:380px}}
 @media(max-width:580px){body.home-page{background-size:auto,48px 48px,48px 48px}.home{padding-block:40px 47px}.intro h1{letter-spacing:0;line-height:1.02}.page-title h1{letter-spacing:0}.portrait{max-width:350px;box-shadow:0 0 0 6px #78ddec0c,0 18px 40px #0005}.projects-page{padding-top:34px}.project-grid{gap:20px}.jpt-app-stage{border-right:0;border-bottom:1px solid var(--border)}}
 @media(prefers-reduced-motion:reduce){.project-card:hover{transform:none}}
+
+
+/* Self-hosted typography: geometric display face, refined readable text */
+@font-face{font-family:"Space Grotesk";src:url("assets/fonts/space-grotesk-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("assets/fonts/space-grotesk-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/fonts/manrope-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/fonts/manrope-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+:root{--display:"Space Grotesk","Avenir Next",Arial,sans-serif;--text:Manrope,"Avenir Next","Segoe UI",Arial,sans-serif}
+body{font-family:var(--text);font-weight:400}
+h1,h2,h3,.brand,.location,.meta,nav,.button,.project-link,summary,.back-link,.jpt-counter{font-family:var(--display)}
+.intro h1,.page-title h1,.production-title h1{font-weight:700;letter-spacing:-.022em}
+.brand{font-weight:700;letter-spacing:-.07em}
+nav a{font-weight:400}
+nav a.active,.button,.project-link,summary{font-weight:700}
+.location,.meta{font-weight:700;letter-spacing:.02em;font-size:.81rem}
+.project-info h2,.jpt-section-title h2,.jpt-app-info h3{font-weight:700;letter-spacing:-.02em}
+.intro-text{letter-spacing:0}
+.jpt-counter{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:var(--text)}
+@media(max-width:580px){.intro h1,.page-title h1,.production-title h1{letter-spacing:0}.nav{gap:12px}nav{gap:14px}}
