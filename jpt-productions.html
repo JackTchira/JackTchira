@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPT Productions | Jack Tchira</title>
+<meta name="description" content="Live production engineering and the JPT Inventory application.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=jpt-gallery-1">
+</head>
+<body>
+<header><div class="shell nav">
+<a class="brand" href="index.html" aria-label="Jack Tchira home">JT<span>.</span></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="projects.html">Projects</a><a class="nav-resume" href="assets/Jack_Tchira_Resume.pdf?v=9c1ca29" target="_blank" rel="noopener">Resume</a></nav>
+</div></header>
+<main class="shell projects-page jpt-page">
+<a class="back-link" href="projects.html">← All projects</a>
+<div class="page-title production-title">
+<h1>JPT Productions<span>.</span></h1>
+<p>Live entertainment technology &amp; systems integration</p>
+</div>
+<p class="jpt-intro">My event production company specializes in professional audio, lighting, and visual systems. I design, integrate, program, and operate the technology behind live events, from signal routing and lighting networks to equipment management.</p>
+<section class="jpt-section" aria-labelledby="production-heading">
+<div class="jpt-section-title"><h2 id="production-heading">Live productions</h2><p>Lighting design, laser control, and live event systems.</p></div>
+<div class="jpt-carousel" id="production-carousel" tabindex="0" aria-label="Production photo gallery">
+<div class="jpt-photo-stage" data-swipe>
+<img id="production-image" src="assets/jpt-production-3.webp" alt="Yellow and purple lighting and lasers illuminating a mirror ball over a crowd" width="2048" height="1165" fetchpriority="high">
+<button type="button" class="jpt-photo-arrow prev" data-prev aria-label="Previous production photo">‹</button>
+<button type="button" class="jpt-photo-arrow next" data-next aria-label="Next production photo">›</button>
+</div>
+<div class="jpt-gallery-footer"><span id="production-caption" aria-live="polite">Mirror ball and laser lighting</span><span class="jpt-counter" data-counter>1 / 7</span></div>
+<div class="jpt-thumbs" data-dots aria-label="Choose a production photo"></div>
+</div>
+</section>
+<section class="jpt-section" aria-labelledby="app-heading">
+<div class="jpt-section-title"><h2 id="app-heading">JPT Inventory</h2><p>Mobile-first equipment management application.</p></div>
+<div class="jpt-app-card" id="app-carousel" tabindex="0" aria-label="Inventory app walkthrough">
+<div class="jpt-app-stage" data-swipe>
+<div class="jpt-device"><iframe id="app-screen" title="Inventory app overview with sample data" src="assets/jpt-app-preview.html?screen=overview#overview" sandbox="allow-scripts" loading="lazy" tabindex="-1"></iframe></div>
+</div>
+<div class="jpt-app-info">
+<p class="meta">JavaScript · HTML · CSS · Supabase</p>
+<h3 id="app-slide-title">Inventory overview</h3>
+<p id="app-slide-copy" aria-live="polite">View total equipment, checked-out and damaged items, and active productions from one dashboard.</p>
+<div class="jpt-app-controls"><button type="button" data-prev aria-label="Previous app screen">←</button><span class="jpt-counter" data-counter>1 / 5</span><button type="button" data-next aria-label="Next app screen">→</button></div>
+<div class="jpt-dot-row" data-dots aria-label="Choose an app screen"></div>
+<p class="jpt-demo-note">Read-only walkthrough of the actual app interface with illustrative sample data. No live inventory or team account is exposed.</p>
+</div>
+</div>
+<p class="jpt-app-description">Built with modern AI-assisted development tools, the application supports equipment registration, individual QR labels, camera and Bluetooth scanning, and event-based load-outs and returns. The shared workspace integrates Supabase authentication and database synchronization; cloud access requires workspace configuration.</p>
+</section>
+</main>
+<footer><div class="shell footer"><span>© 2026 Jack Tchira</span><a href="https://www.linkedin.com/in/jacktchira/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<script>
+const photos=[
+[3,'Mirror ball and laser lighting','Yellow and purple lighting and lasers illuminating a mirror ball over a crowd'],
+[7,'Laser projection','Blue laser beams across a production space'],
+[2,'Moving-head lighting','Red spotlights and crossing blue beams'],
+[4,'Themed production','Red stage lighting and paired laser fans'],
+[5,'Live band lighting','Stage lights illuminating a live double bass player'],
+[6,'Outdoor live performance','Blue and yellow lighting around a live performer'],
+[1,'Beam lighting','Green and white beams through atmospheric haze']
+];
+const screens=[
+['overview','Inventory overview','View total equipment, checked-out and damaged items, and active productions from one dashboard.'],
+['equipment','Equipment tracking','Search the equipment catalog, filter by category, check availability, and select specific items for labels.'],
+['register','Register and print','Register equipment with unique identifiers, quantities, categories and notes, then print labels directly from the app.'],
+['scan','Scan and check equipment in or out','Choose an event and record equipment using a phone camera, Bluetooth scanner, or manual code entry.'],
+['manifest','Event manifest','Review what was loaded, returned, or remains outstanding, and export the event manifest.']
+];
+function carousel(root,items,show,thumbs=false){
+ let index=0;const dots=root.querySelector('[data-dots]'),counter=root.querySelector('[data-counter]');
+ const select=i=>{index=(i+items.length)%items.length;show(items[index]);counter.textContent=(index+1)+' / '+items.length;[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===index?'true':'false'));};
+ items.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(thumbs?'Photo: ':'Screen: ')+item[1]);if(thumbs){const im=document.createElement('img');im.src='assets/jpt-production-'+item[0]+'.webp';im.alt='';im.loading='lazy';b.append(im);}b.addEventListener('click',()=>select(i));dots.append(b);});
+ root.querySelector('[data-prev]').addEventListener('click',()=>select(index-1));root.querySelector('[data-next]').addEventListener('click',()=>select(index+1));
+ root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));}});
+ let start=null;const swipe=root.querySelector('[data-swipe]');swipe.addEventListener('touchstart',e=>{start=e.touches[0]?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});swipe.addEventListener('touchend',e=>{if(!start||!e.changedTouches[0])return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25)select(index+(dx<0?1:-1));start=null;},{passive:true});
+ select(0);
+}
+carousel(document.getElementById('production-carousel'),photos,([number,caption,alt])=>{const im=document.getElementById('production-image');im.src='assets/jpt-production-'+number+'.webp';im.alt=alt;document.getElementById('production-caption').textContent=caption;},true);
+carousel(document.getElementById('app-carousel'),screens,([key,title,copy])=>{const f=document.getElementById('app-screen');const src='assets/jpt-app-preview.html?screen='+key+'#'+key;if(f.getAttribute('src')!==src)f.src=src;f.title=title+' — sample app interface';document.getElementById('app-slide-title').textContent=title;document.getElementById('app-slide-copy').textContent=copy;});
+</script>
+</body>
+</html>
