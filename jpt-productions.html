@@ -41,7 +41,7 @@
 <div class="jpt-section-title"><h2 id="app-heading">JPT Inventory</h2><p>Equipment management application.</p></div>
 <div class="jpt-app-card" id="app-carousel" tabindex="0" aria-label="Inventory app walkthrough">
 <div class="jpt-app-stage" data-swipe>
-<div class="jpt-device"><iframe id="app-screen" title="Inventory app overview with sample data" src="assets/jpt-app-preview.html?v=full-production-1&screen=overview#overview" sandbox="allow-scripts" loading="lazy" tabindex="-1"></iframe></div>
+<div class="jpt-device"><iframe id="app-screen" title="Inventory app overview with sample data" src="assets/jpt-app-preview.html?v=full-production-2&screen=overview#overview" sandbox="allow-scripts" loading="lazy" tabindex="-1"></iframe></div>
 </div>
 <div class="jpt-app-info">
 <h3 id="app-slide-title">Inventory overview</h3>
@@ -80,7 +80,7 @@ function carousel(root,items,show,thumbs=false){
  select(0);
 }
 carousel(document.getElementById('production-carousel'),photos,([number,,alt])=>{const im=document.getElementById('production-image');im.src='assets/jpt-production-'+number+'.webp';im.alt=alt;},true);
-carousel(document.getElementById('app-carousel'),screens,([key,title,copy])=>{const f=document.getElementById('app-screen');const src='assets/jpt-app-preview.html?v=full-production-1&screen='+key+'#'+key;if(f.getAttribute('src')!==src)f.src=src;f.title=title+' — sample app interface';document.getElementById('app-slide-title').textContent=title;document.getElementById('app-slide-copy').textContent=copy;});
+carousel(document.getElementById('app-carousel'),screens,([key,title,copy])=>{const f=document.getElementById('app-screen');const src='assets/jpt-app-preview.html?v=full-production-2&screen='+key+'#'+key;if(f.getAttribute('src')!==src)f.src=src;f.title=title+' — sample app interface';document.getElementById('app-slide-title').textContent=title;document.getElementById('app-slide-copy').textContent=copy;});
 </script>
 </body>
 </html>
